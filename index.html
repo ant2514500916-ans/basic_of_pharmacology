@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الأسس العامة لعلم الأدوية — خريطة ذهنية تفاعلية | General Aspects of Pharmacology</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        arabic: ['Cairo', 'sans-serif'],
+                        english: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        .font-en {
+            font-family: 'Inter', sans-serif;
+            direction: ltr;
+        }
+        .font-ar {
+            font-family: 'Cairo', sans-serif;
+            direction: rtl;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.4);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(148, 163, 184, 0.7);
+        }
+        /* Mind Map Tree Connectors */
+        .branch-line-vertical {
+            position: relative;
+        }
+        .branch-line-vertical::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 1.5rem;
+            right: 1.25rem;
+            width: 2px;
+            background-color: currentColor;
+            opacity: 0.25;
+        }
+        .node-connector {
+            position: relative;
+        }
+        .node-connector::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: -1.25rem;
+            width: 1.25rem;
+            height: 2px;
+            background-color: currentColor;
+            opacity: 0.25;
+        }
+        .node-card {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .node-card:hover {
+            transform: translateY(-2px);
+        }
+        @keyframes pulseHighlight {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55); }
+            50% { box-shadow: 0 0 0 8px rgba(245, 158, 11, 0); }
+        }
+        .highlight-match {
+            animation: pulseHighlight 2s infinite;
+            border-color: #f59e0b !important;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col">
+
+    <!-- Top Sticky Header -->
+    <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col lg:flex-row items-center justify-between gap-3">
+            
+            <!-- Brand & Lecture Title -->
+            <div class="flex items-center gap-3 w-full lg:w-auto justify-between lg:justify-start">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-cyan-600 flex items-center justify-center text-white shadow-md shrink-0">
+                        <i class="fa-solid fa-flask-vial text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-tight">
+                            الأسس العامة لعلم الأدوية — خريطة ذهنية تفاعلية
+                        </h1>
+                        <p class="text-xs font-en text-slate-500 dark:text-slate-400 font-medium">
+                            General Aspects of Pharmacology • Dr. Hussein T. Alkaisey
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Mobile Dark Mode Toggle -->
+                <button onclick="toggleDarkMode()" class="lg:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition" title="تبديل المظهر">
+                    <i id="theme-icon-mobile" class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+
+            <!-- Controls Bar -->
+            <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto justify-end">
+                <!-- Live Search Bar -->
+                <div class="relative flex-grow sm:flex-grow-0 sm:w-64">
+                    <i class="fa-solid fa-magnifying-glass absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        oninput="handleSearch(this.value)"
+                        placeholder="ابحث (ADME, warfarin, Phase II, ED50)..." 
+                        class="w-full pr-9 pl-8 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-indigo-500 focus:bg-white dark:focus:bg-slate-900 outline-none transition"
+                    >
+                    <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                        <i class="fa-solid fa-xmark text-sm"></i>
+                    </button>
+                </div>
+
+                <!-- Expand / Collapse All -->
+                <div class="flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
+                    <button onclick="expandAll()" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg hover:bg-white dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition flex items-center gap-1" title="فتح الكل">
+                        <i class="fa-solid fa-angles-down text-indigo-600 dark:text-indigo-400"></i>
+                        <span>فتح الكل</span>
+                    </button>
+                    <button onclick="collapseAll()" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg hover:bg-white dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition flex items-center gap-1" title="طي الكل">
+                        <i class="fa-solid fa-angles-up text-rose-600 dark:text-rose-400"></i>
+                        <span>طي الكل</span>
+                    </button>
+                </div>
+
+                <!-- Global Language Mode Switcher -->
+                <div class="flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl text-xs">
+                    <button onclick="setLangMode('both')" id="top-lang-both" class="px-2.5 py-1.5 rounded-lg font-bold bg-indigo-600 text-white transition">Both</button>
+                    <button onclick="setLangMode('ar')" id="top-lang-ar" class="px-2.5 py-1.5 rounded-lg font-semibold text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-700 transition">العربية فقط</button>
+                    <button onclick="setLangMode('en')" id="top-lang-en" class="px-2.5 py-1.5 rounded-lg font-en font-semibold text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-700 transition">English Only</button>
+                </div>
+
+                <!-- Desktop Dark Mode Toggle -->
+                <button onclick="toggleDarkMode()" class="hidden lg:flex p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition" title="تبديل المظهر">
+                    <i id="theme-icon-desktop" class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 flex flex-col lg:flex-row gap-6">
+        
+        <!-- Left/Main Area: Mind Map Tree Canvas -->
+        <div class="flex-1 overflow-x-auto pb-8 space-y-6">
+            
+            <!-- Root Node -->
+            <div class="bg-gradient-to-l from-slate-800 via-slate-900 to-indigo-950 dark:from-indigo-950 dark:to-slate-900 text-white p-5 rounded-2xl shadow-lg border border-slate-700 dark:border-indigo-800/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center text-indigo-300 shrink-0">
+                        <i class="fa-solid fa-diagram-project text-2xl"></i>
+                    </div>
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 text-[11px] font-bold rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 mb-1">
+                            العقدة الرئيسية • Root Node
+                        </span>
+                        <h2 class="text-xl font-extrabold tracking-tight">الأسس العامة لعلم الأدوية</h2>
+                        <p class="text-sm font-en text-slate-300">General Aspects of Pharmacology (No. 1)</p>
+                    </div>
+                </div>
+                <div class="text-xs text-slate-300 bg-white/10 px-3 py-2 rounded-xl border border-white/10">
+                    <i class="fa-solid fa-hand-pointer text-amber-300 ml-1"></i>
+                    اضغط على أي عقدة أو دواء لعرض التفاصيل الكاملة من المحاضرة
+                </div>
+            </div>
+
+            <!-- Search Status Banner -->
+            <div id="searchStatus" class="hidden bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-200 px-4 py-2.5 rounded-xl text-sm flex items-center justify-between">
+                <span id="searchStatusText"></span>
+                <button onclick="clearSearch()" class="underline font-bold text-xs">إلغاء البحث</button>
+            </div>
+
+            <!-- Main Branches Grid -->
+            <div id="branchesGrid" class="grid grid-cols-1 gap-6">
+                <!-- Branches injected dynamically by JS -->
+            </div>
+        </div>
+
+        <!-- Right/Bottom Area: Detailed Inspector Panel -->
+        <aside id="detailPanel" class="w-full lg:w-[470px] shrink-0">
+            <div class="sticky top-20 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden flex flex-col max-h-[calc(100vh-6rem)]">
+                
+                <!-- Panel Header -->
+                <div id="panelHeader" class="p-5 bg-slate-100 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700">
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <span id="panelCategoryBadge" class="px-2.5 py-1 text-xs font-bold rounded-lg bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300">
+                            مستعرض التفاصيل • Node Inspector
+                        </span>
+                        <div class="flex items-center gap-1 bg-white dark:bg-slate-900 p-1 rounded-xl border border-slate-200 dark:border-slate-700 text-xs">
+                            <button onclick="setLangMode('both')" id="btn-lang-both" class="px-2 py-1 rounded-lg font-bold bg-indigo-600 text-white transition">Both</button>
+                            <button onclick="setLangMode('ar')" id="btn-lang-ar" class="px-2 py-1 rounded-lg font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">عربي</button>
+                            <button onclick="setLangMode('en')" id="btn-lang-en" class="px-2 py-1 rounded-lg font-en font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">EN</button>
+                        </div>
+                    </div>
+                    <h3 id="panelDrugTitleEn" class="text-xl font-en font-extrabold text-slate-900 dark:text-white">
+                        Select a Node
+                    </h3>
+                    <p id="panelDrugTitleAr" class="text-sm font-bold text-slate-600 dark:text-slate-300 mt-0.5">
+                        اختر أي فرع أو دواء من الخريطة الذهنية
+                    </p>
+                </div>
+
+                <!-- Panel Body -->
+                <div id="panelBody" class="p-5 overflow-y-auto space-y-4 text-sm leading-relaxed">
+                    <div class="text-center py-10 text-slate-400 dark:text-slate-500 space-y-3">
+                        <div class="w-16 h-16 rounded-full bg-slate-100 dark:bg-slate-800 mx-auto flex items-center justify-center text-2xl">
+                            <i class="fa-solid fa-book-medical text-indigo-500"></i>
+                        </div>
+                        <p class="font-semibold text-slate-600 dark:text-slate-300">لم يتم تحديد عنصر بعد</p>
+                        <p class="text-xs max-w-xs mx-auto">اضغط على أي بطاقة في الفروع الستة لعرض النص الكامل باللغتين العربية والإنكليزية من المحاضرة.</p>
+                    </div>
+                </div>
+
+            </div>
+        </aside>
+
+    </main>
+
+    <!-- Mobile Floating Modal for Node Details -->
+    <div id="mobileModal" class="fixed inset-0 z-50 hidden lg:hidden bg-slate-950/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white dark:bg-slate-900 w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl max-h-[88vh] flex flex-col overflow-hidden">
+            <div class="p-4 bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 flex items-start justify-between gap-3">
+                <div>
+                    <span id="modalCategoryBadge" class="inline-block px-2 py-0.5 text-[11px] font-bold rounded-md bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-300 mb-1"></span>
+                    <h3 id="modalDrugTitleEn" class="text-lg font-en font-extrabold text-slate-900 dark:text-white"></h3>
+                    <p id="modalDrugTitleAr" class="text-xs font-bold text-slate-600 dark:text-slate-300"></p>
+                </div>
+                <button onclick="closeMobileModal()" class="p-2 rounded-xl bg-white dark:bg-slate-700 text-slate-500 dark:text-slate-200 hover:text-rose-500">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="px-4 py-2 bg-slate-50 dark:bg-slate-900/50 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                <span class="text-xs text-slate-500">لغة العرض:</span>
+                <div class="flex items-center gap-1 bg-slate-200/70 dark:bg-slate-800 p-1 rounded-xl text-xs">
+                    <button onclick="setLangMode('both')" id="m-btn-lang-both" class="px-2.5 py-1 rounded-lg font-bold bg-indigo-600 text-white">Both</button>
+                    <button onclick="setLangMode('ar')" id="m-btn-lang-ar" class="px-2.5 py-1 rounded-lg font-semibold">عربي</button>
+                    <button onclick="setLangMode('en')" id="m-btn-lang-en" class="px-2.5 py-1 rounded-lg font-en font-semibold">EN</button>
+                </div>
+            </div>
+            <div id="modalBody" class="p-4 overflow-y-auto space-y-4 text-sm leading-relaxed"></div>
+        </div>
+    </div>
+
+    <script>
+        // Strictly Structured Lecture Data From "General aspect of pharmacology No.1 (1).pdf" (Dr. Hussein T. Alkaisey)
+        const lectureBranches = [
+            {
+                id: 'core-definitions',
+                titleAr: '1. المفاهيم والتعريفات الأساسية',
+                titleEn: 'Core Definitions',
+                colorTheme: 'indigo',
+                icon: 'fa-book-open',
+                expanded: true,
+                nodes: [
+                    {
+                        id: 'def-pharmacology',
+                        nameEn: 'Pharmacology',
+                        nameAr: 'علم الأدوية',
+                        badgeEn: 'Core Definition',
+                        badgeAr: 'تعريف أساسي',
+                        sections: [
+                            {
+                                labelAr: 'التعريف حسب المحاضرة',
+                                labelEn: 'Definition in Lecture',
+                                ar: 'يتناول خصائص وتأثيرات الأدوية، أو بمعنى أعم، تفاعلات المركبات الكيميائية مع الأنظمة الحية.',
+                                en: 'Deals with the properties and effects of drugs or in a more general sense, with the interactions of chemical compounds and living systems.'
+                            }
+                        ]
+                    },
+                    {
+                        id: 'def-pharmacodynamics',
+                        nameEn: 'Pharmacodynamics',
+                        nameAr: 'الديناميكا الدوائية',
+                        badgeEn: 'Effect of Drug on Patient',
+                        badgeAr: 'تأثير الدواء على المريض',
+                        sections: [
+                            {
+                                labelAr: 'التعريف حسب المحاضرة',
+                                labelEn: 'Definition in Lecture',
+                                ar: 'هي دراسة تأثيرات الدواء وتعامل الجسم مع الأدوية. وبعبارة أخرى: تأثير الدواء على المريض.',
+                                en: 'Is the study of drug effects and handling of drugs by the body. In other words, effect of drug on patient.'
+                            }
+                        ]
+                    },
+                    {
+                        id: 'def-pharmacokinetics',
+                        nameEn: 'Pharmacokinetics (ADME)',
+                        nameAr: 'الحرائك الدوائية (ADME)',
+                        badgeEn: 'Effect of Body on Drug',
+                        badgeAr: 'تأثير الجسم على الدواء',
+                        sections: [
+                            {
+                                labelAr: 'التعريف ومراحل ADME',
+                                labelEn: 'Definition & ADME Stages',
+                                ar: 'هي دراسة المسار الزمني لامتصاص وتوزيع واستقلاب وإطراح الأدوية ومستقلباتها في الكائن الحي السليم. وبعبارة أخرى: تأثير المريض (الجسم) على الدواء.\n• A – Absorption (الامتصاص)\n• D – Distribution (التوزيع)\n• M – Metabolism (الاستقلاب)\n• E – Excretion (الإطراح)',
+                                en: 'Is the study of the time course of absorption, distribution, metabolism and excretion of drugs and their metabolites in the intact organism. In other words, effect of patient (body) on drug.\n• A- Absorption.\n• D- Distribution.\n• M- Metabolism.\n• E- Excretion.'
+                            }
+                        ]
+                    },
+                    {
+                        id: 'def-chemotherapy',
+                        nameEn: 'Chemotherapy',
+                        nameAr: 'العلاج الكيميائي',
+                        badgeEn: 'Invading Organism vs Host',
+                        badgeAr: 'تدمير الكائن الغازي دون المضيف',
+                        sections: [
+                            {
+                                labelAr: 'التعريف حسب المحاضرة',
+                                labelEn: 'Definition in Lecture',
+                                ar: 'يتناول الأدوية القادرة على تدمير الكائن الغازي دون تدمير المضيف.',
+                                en: 'Deals with the drugs that are capable of destroying the invading organism without destroying the host.'
+                            }
+                        ]
+                    },
+                    {
+                        id: 'def-pharmacotherapeutics',
+                        nameEn: 'Pharmacotherapeutics',
+                        nameAr: 'المعالجة الدوائية',
+                        badgeEn: 'Treatment of Disease',
+                        badgeAr: 'تطبيق الأدوية في علاج المرض',
+                        sections: [
+                            {
+                                labelAr: 'التعريف حسب المحاضرة',
+                                labelEn: 'Definition in Lecture',
+                                ar: 'هو تطبيق الأدوية في علاج المرض.',
+                                en: 'Is the application of drugs in the treatment of disease.'
+                            }
+                        ]
+                    },
+                    {
+                        id: 'def-clinical-pharmacology',
+                        nameEn: 'Clinical Pharmacology',
+                        nameAr: 'علم الأدوية السريري',
+                        badgeEn: 'Effects in Human Beings',
+                        badgeAr: 'التأثيرات الدوائية في البشر',
+                        sections: [
+                            {
+                                labelAr: 'التعريف حسب المحاضرة',
+                                labelEn: 'Definition in Lecture',
+                                ar: 'يُعنى بالتأثيرات الدوائية للأدوية في البشر.',
+                                en: 'Concerns with the Pharmacological effects of drugs in human beings.'
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'targets-and-receptors',
+                titleAr: '2. أهداف الأدوية وأنواع المستقبلات والتضاد الدوائي',
+                titleEn: 'Drug Targets & Receptor Types',
+                colorTheme: 'cyan',
+                icon: 'fa-bullseye',
+                expanded: true,
+                nodes: [
+                    {
+                        id: 'target-proteins',
+                        nameEn: 'Target Proteins & Receptor Definition',
+                        nameAr: 'البروتينات المستهدفة وتعريف المستقبل',
+                        badgeEn: '4 Target Proteins',
+                        badgeAr: '4 بروتينات مستهدفة',
+                        sections: [
+                            {
+                                labelAr: 'البروتينات المستهدفة (Target Proteins)',
+                                labelEn: 'Target Proteins',
+                                ar: 'مع استثناءات قليلة، تعمل الأدوية على بروتينات مستهدفة، وهي تحديداً:\n1. Receptors (المستقبلات)\n2. Enzymes (الإنزيمات)\n3. Carriers (النواقل)\n4. Ion channels (القنوات الأيونية)\n• أهداف الدواء (Drug targets): هي جزيئات كبيرة يتفاعل معها الدواء لإحداث تأثيراته.',
+                                en: 'With few exceptions, drugs act on target proteins, namely:\n1. Receptors.\n2. Enzymes.\n3. Carriers.\n4. Ion channels.\n• Drug targets: are macromolecules with which drugs interact to produce their effects.'
+                            },
+                            {
+                                labelAr: 'تعريف المستقبل والتفاعلات الدوائية',
+                                labelEn: 'Receptor & Drug-Receptor Interactions',
+                                ar: '• المستقبل (Receptor): هو جزيء بروتيني وظيفته التعرّف على الإشارات الكيميائية الداخلية والاستجابة لها.\n• تمارس معظم الأدوية تأثيراتها النوعية في الجسم بتكوين ارتباط عكسي (reversible bond) مع بعض المكونات الخلوية (المستقبلات).',
+                                en: '• Receptor: is a protein molecule whose function is to recognize and respond to the endogenous chemical signals.\n• Most drugs exert their specific effects in the body by forming a reversible bond with some cellular constituents (receptors).'
+                            }
+                        ]
+                    },
+                    {
+                        id: 'receptor-types',
+                        nameEn: 'Types of Receptors (Type I, II, III)',
+                        nameAr: 'أنواع المستقبلات (النوع الأول، الثاني، والثالث)',
+                        badgeEn: 'Membrane, Cytoplasm, Nucleus',
+                        badgeAr: 'غشاء، سيتوبلازم، نواة',
+                        sections: [
+                            {
+                                labelAr: 'أنواع المستقبلات الثلاثة',
+                                labelEn: 'Three Receptor Types',
+                                ar: '• مستقبلات النوع الأول (Type I receptors): توجد على السطح الخارجي للغشاء البلازمي للخلايا المستهدفة. تتفاعل مع الأدوية التي تحاكي أو تحصر تأثيرات وسائط مثل الكاتيكولامينات، وبعض الهرمونات الببتيدية، وعوامل الإطلاق.\n• مستقبلات النوع الثاني (Type II receptors): تقع في سيتوبلازم الخلايا المستهدفة وتتحد مع الأدوية التي تحاكي أو تحصر تأثيرات الهرمونات الستيرويدية.\n• مستقبلات النوع الثالث (Type III receptors): توجد في نواة الخلية. يُعد هرمون الثيروكسين (Thyroxine hormone) مثالاً لدواء يتفاعل مع المستقبلات النووية.',
+                                en: '• Type I receptors: are on external surface of the plasma membrane of target cells. They interact with drugs that mimic or block the actions of mediators such as catecholamines, some peptide hormones and releasing factors.\n• Type II receptors: are located in the cytoplasm of target cells and combine with drugs that mimic or block the actions of steroids hormones.\n• Type III receptors: are in the cell nucleus. Thyroxine hormone is an example for a drug that interacts with nuclear receptors.'
+                            }
+                        ]
+                    },
+                    {
+                        id: 'non-receptor-actions',
+                        nameEn: 'Non-Receptor Drug Actions',
+                        nameAr: 'التأثيرات الدوائية غير المتواسطة بمستقبلات',
+                        badgeEn: 'Non-Receptor Mechanisms',
+                        badgeAr: 'آليات لا تعتمد على مستقبلات',
+                        sections: [
+                            {
+                                labelAr: 'أمثلة وآليات غير المستقبلات',
+                                labelEn: 'Non-Receptor Examples & Mechanisms',
+                                ar: 'ليست كل التأثيرات الدوائية متواسطة بمستقبلات؛ فالزيوت الطيارة (volatile oils)، والعوامل المخلّبة (chelating agents)، أو المدرات التناضحية (osmotic diuretics) تمارس تأثيرات لا تتوسطها مستقبلات نوعية.\n• يعتمد النشاط البيولوجي للمخدرات (anesthetics)، والمنومات (hypnotics)، والكحول (alcohol) على التشبع النسبي (relative saturation) في طور خلوي معين.',
+                                en: 'Not all drug actions are mediated by receptors; volatile oils, chelating agents or osmotic diuretics exert effects that aren\'t mediated by specific receptors. The biological activity of anesthetics, hypnotics, alcohol depends on the relative saturation at some cellular phase.'
+                            }
+                        ]
+                    },
+                    {
+                        id: 'affinity-potency-efficacy',
+                        nameEn: 'Affinity, Specificity, ED50, Potency & Efficacy',
+                        nameAr: 'الألفة، النوعية، ED50، الفاعلية الكمية، والنجاعة',
+                        badgeEn: 'Dose-Response Concepts',
+                        badgeAr: 'مفاهيم الجرعة والاستجابة',
+                        sections: [
+                            {
+                                labelAr: 'الألفة والنوعية و ED50',
+                                labelEn: 'Affinity, Specificity & ED50',
+                                ar: 'لاستقبال الإشارات، يجب أن يمتلك المستقبل:\n1. ألفة للدواء (Affinity for the drug): وهي ميل الدواء لتكوين ارتباط مع المستقبل.\n2. نوعية (Specificity): ألفة منخفضة للأدوية الأقل نشاطاً.\n• تُقاس الألفة بدراسة العلاقة بين الجرعة والاستجابة. يُرسم لوغاريتم الجرعة (log dose) مقابل الاستجابة، وتُسمى الجرعة التي تحدث استجابة تعادل 50% من الاستجابة القصوى بـ ED50.',
+                                en: 'To receive the signals, the receptor must have:\n1. An affinity for the drug. This is the tendency of a drug to form a combination with the receptor.\n2. Specificity (low affinity for less active drugs).\nAffinity is quantitated by studying the dose-response relationship between a drug and a response. The log dose is plotted against the response and the dose of a drug that produces a response which is 50% of the maximum is referred to as ED50.'
+                            },
+                            {
+                                labelAr: 'الفاعلية الكمية (Potency) مقابل النجاعة (Efficacy)',
+                                labelEn: 'Potency vs. Efficacy',
+                                ar: '• Potency: هي كمية الدواء المطلوبة لإحداث استجابة.\n• Efficacy: هي أقصى تأثير يُحدثه الدواء. وهي أهم سريرياً من potency.',
+                                en: '• Potency: is an amount of drug required to produce a response.\n• Efficacy: is a maximum effect produced by drug. It is more important clinically than potency.'
+                            }
+                        ]
+                    },
+                    {
+                        id: 'agonist-antagonist-partial',
+                        nameEn: 'Agonist, Antagonist & Partial Agonist',
+                        nameAr: 'المحفز، المضاد، والمحفز الجزئي',
+                        badgeEn: 'Acetylcholine & Atropine',
+                        badgeAr: 'محفز ومضاد وجزئي',
+                        sections: [
+                            {
+                                labelAr: 'التعريفات والمقارنة',
+                                labelEn: 'Definitions & Comparison',
+                                ar: '• Agonist (المحفز): هو دواء يتفاعل مع المستقبلات ويستثير استجابة (يمتلك ألفة ونجاعة / has affinity and efficacy) مثل acetylcholine.\n• Antagonist (المضاد): هو دواء يتفاعل مع المستقبلات ويحصر عمل المحفزات (يمتلك ألفة ولكن يفتقر إلى النجاعة / has affinity but lack efficacy) مثل atropine.\n• Partial agonist (المحفز الجزئي): يقع بين المحفز الخالص والمضاد الخالص؛ يمتلك ألفة وبعض النجاعة، وقد يضاد عمل أدوية أخرى ذات نجاعة أعلى.',
+                                en: '• Agonist: is a drug that interacts with receptors and elicits a response (has affinity and efficacy) like acetylcholine.\n• Antagonist: is a drug that interacts with receptors and blocks the action of agonists (has affinity but lack efficacy) like atropine.\n• Partial agonist: is between pure agonist and pure antagonist, it has affinity and some efficacy, but may antagonize the action of other drugs that have a higher efficacy.'
+                            }
+                        ]
+                    },
+                    {
+                        id: 'types-of-antagonism',
+                        nameEn: '5 Types of Drug Antagonism',
+                        nameAr: 'الأنواع الخمسة للتضاد الدوائي',
+                        badgeEn: 'Chemical to Physiological',
+                        badgeAr: '5 أنواع للتضاد',
+                        sections: [
+                            {
+                                labelAr: 'أنواع التضاد الدوائي الخمسة',
+                                labelEn: 'Five Types of Drug Antagonism',
+                                ar: '1. Chemical antagonism (التضاد الكيميائي): تفاعل في المحلول.\n2. Pharmacokinetic antagonism (التضاد الحركي الدوائي): تأثير دواء واحد على امتصاص أو استقلاب أو إطراح الدواء الآخر.\n3. Competitive antagonism (التضاد التنافسي): ارتباط كلا الدواءين بالمستقبلات نفسها؛ وقد يكون تضاداً عكسياً أو غير عكسي.\n4. Non-competitive antagonism (التضاد غير التنافسي): يقطع المضاد الارتباط بين المستقبل والمستجيب (receptor-effector linkage).\n5. Physiological antagonist (المضاد الفسيولوجي): عاملان يحدثان تأثيرات فسيولوجية متعاكسة.',
+                                en: '1. Chemical antagonism (interaction in solution).\n2. Pharmacokinetic antagonism (one drug affecting the absorption, metabolism or excretion of the other).\n3. Competitive antagonism (both drugs binding to the same receptors; it may be reversible or irreversible antagonism).\n4. Non-competitive antagonism (the antagonist interrupts the receptor-effector linkage).\n5. Physiological antagonist (two agents producing opposing physiological effects).'
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'absorption-first-pass',
+                titleAr: '3. الامتصاص والأيض للمرور الأول',
+                titleEn: 'Absorption & First-Pass Metabolism',
+                colorTheme: 'emerald',
+                icon: 'fa-arrow-right-to-bracket',
+                expanded: true,
+                nodes: [
+                    {
+                        id: 'factor-1-ph',
+                        nameEn: '1. Effect of pH on Drug Absorption',
+                        nameAr: '1. تأثير الأس الهيدروجيني (pH) على امتصاص الدواء',
+                        badgeEn: 'Salicylic Acid & Barbiturates',
+                        badgeAr: 'الحموض والقواعد والـ pH',
+                        sections: [
+                            {
+                                labelAr: 'مبدأ الامتصاص وتأثير pH',
+                                labelEn: 'Absorption Principle & pH Effect',
+                                ar: 'يُطلق على توفر الدواء في سوائل التوزيع اسم الامتصاص (absorption). يمكن تفسير الامتصاص من القناة الهضمية بالانتشار البسيط (simple diffusion) باستثناء الجلوكوز.\n• تكون الأحماض الضعيفة مثل salicylic acid و barbiturates غير متأينة إلى حد كبير في محتويات المعدة الحمضية ولذلك تُمتص جيداً من المعدة.\n• تؤدي قلوية محتويات المعدة (alkalinization) إلى تقليل امتصاص الأحماض الضعيفة من المعدة وزيادة امتصاص القواعد الضعيفة.\n• يشبه الامتصاص من الأمعاء الدقيقة من حيث المبدأ الامتصاص من المعدة: تُمتص الأدوية الحمضية الضعيفة والقاعدية الضعيفة جيداً من الأمعاء الدقيقة، بينما لا تُمتص الأحماض والقواعد عالية التأين (highly ionized) جيداً.',
+                                en: 'When the drug is made available to the fluids of distribution is called absorption. Absorption from GIT can be explained by simple diffusion except glucose. Weak acid such as salicylic acid and barbiturates are largely non-ionized in the acidic gastric contents and therefore well absorbed from stomach. Alkalinization of the gastric contents would decrease the absorption of weak acids from stomach and increase that of weak bases. Absorption from small intestine is similar in principle to that from stomach. Weakly acidic and weakly basic drugs are well absorbed from the small intestine, but highly ionized acidic and bases are not well absorbed.'
+                            }
+                        ]
+                    },
+                    {
+                        id: 'factor-2-blood-flow',
+                        nameEn: '2. Blood Flow to the Absorption Site',
+                        nameAr: '2. تدفق الدم إلى موقع الامتصاص',
+                        badgeEn: 'Protamine Insulin • Cooling/Massage',
+                        badgeAr: 'تدفق الدم وطرق الإعطاء',
+                        sections: [
+                            {
+                                labelAr: 'تدفق الدم والمستحضرات والحقن',
+                                labelEn: 'Blood Flow, Preparations & Injection Site',
+                                ar: 'يتناسب الامتصاص طردياً مع تدفق الدم. ولأن تدفق الدم إلى الأمعاء أكبر بكثير من التدفق إلى المعدة، يُفضّل الامتصاص من الأمعاء على المعدة.\n• تُمتص المستحضرات المعلقة (suspension) أو الغروية (colloidal) أبطأ من المحاليل المائية (مثل protamine insulin).\n• بعد الحقن العضلي (intramuscular) أو تحت الجلد (subcutaneous)، يؤدي تبريد منطقة حقن الدواء إلى إبطاء الامتصاص، بينما يسرّع تدليك موقع الحقن الامتصاص.',
+                                en: 'Absorption is directly proportional to the blood flow. Because blood flow to the intestine is much greater than the flow to the stomach, absorption from the intestine is favored over that from the stomach. Suspension or colloidal preparations are absorbed more slowly than aqueous solutions (e.g. protamine insulin). After intramuscular or subcutaneous injection, cooling an area of injection of drug will slow absorption while the massage of site of injection will speed up the absorption.'
+                            }
+                        ]
+                    },
+                    {
+                        id: 'factor-3-surface-area',
+                        nameEn: '3. Total Surface Area Available for Absorption',
+                        nameAr: '3. المساحة السطحية الكلية المتاحة للامتصاص',
+                        badgeEn: '~1000-Folds of Stomach',
+                        badgeAr: 'الأمعاء ~1000 ضعف المعدة',
+                        sections: [
+                            {
+                                labelAr: 'المساحة السطحية للأمعاء',
+                                labelEn: 'Intestinal Surface Area',
+                                ar: 'تمتلك الأمعاء مساحة سطحية تعادل نحو 1000 ضعف مساحة سطح المعدة لأنها ذات سطح غني بالحواف الفرشائية (brush borders) الحاوية على الزغيبات الدقيقة (microvilli)، مما يجعل امتصاص الدواء عبر الأمعاء أكثر كفاءة.',
+                                en: 'The intestine has a surface area about 1000-folds that of the stomach because it has a surface rich in brush borders containing microvilli and this making absorption of the drug across the intestine more efficient.'
+                            }
+                        ]
+                    },
+                    {
+                        id: 'factor-4-contact-time',
+                        nameEn: '4. Contact Time at the Absorption Surface',
+                        nameAr: '4. زمن التلامس عند سطح الامتصاص',
+                        badgeEn: 'Severe Diarrhea & Food',
+                        badgeAr: 'الإسهال الشديد والطعام',
+                        sections: [
+                            {
+                                labelAr: 'تأثير سرعة العبور والطعام',
+                                labelEn: 'GI Transit & Food Effect',
+                                ar: 'إذا تحرك الدواء عبر القناة الهضمية بسرعة كبيرة جداً، كما يمكن أن يحدث مع الإسهال الشديد (severe diarrhea)، فإنه لا يُمتص جيداً.\n• كما أن وجود الطعام في المعدة يخفف الدواء ويبطئ إفراغ المعدة (slows gastric emptying)؛ ولذلك فإن الدواء الذي يُؤخذ مع وجبة يُمتص عموماً بشكل أبطأ.',
+                                en: 'If a drug moves through the GI tract very quickly, as can happen with severe diarrhea, it is not well absorbed. Also, the presence of food in the stomach both dilutes the drug and slows gastric emptying. Therefore, a drug taken with a meal is generally absorbed more slowly.'
+                            }
+                        ]
+                    },
+                    {
+                        id: 'factor-5-pgp-and-first-pass',
+                        nameEn: '5. P-Glycoprotein & First-Pass Metabolism',
+                        nameAr: '5. بروتين P-glycoprotein والأيض للمرور الأول',
+                        badgeEn: 'Propranolol, Imipramine, Xylocaine',
+                        badgeAr: 'P-gp والمرور الأول',
+                        sections: [
+                            {
+                                labelAr: 'تعبير P-glycoprotein',
+                                labelEn: 'Expression of P-glycoprotein',
+                                ar: 'هو بروتين ناقل عابر للغشاء متعدد الأدوية (multidrug transmembrane transporter protein) مسؤول عن نقل جزيئات متنوعة، بما في ذلك الأدوية، عبر أغشية الخلايا.',
+                                en: 'P-glycoprotein is a multidrug transmembrane transporter protein responsible for transporting various molecules, including drugs, across cell membranes of the drug.'
+                            },
+                            {
+                                labelAr: 'الأيض للمرور الأول (First-pass metabolism)',
+                                labelEn: 'First-pass metabolism',
+                                ar: 'عند إعطائها عن طريق الفم، يجب أن تمر الأدوية عبر جدار الأمعاء والكبد قبل الوصول إلى موقع التأثير. قد لا يصل جزء من الجرعة بسبب الاستقلاب داخل الأمعاء أو الكبد. يُشار إلى ذلك بتأثير المرور الأول (first pass effect) وهو مهم لأدوية مثل propranolol و imipramine و xylocaine وغيرها.',
+                                en: 'When administered orally, drugs must pass the intestinal wall and liver before reaching the site of action. Some fraction of the dose may not reach the sampling site because of metabolism within the gut or liver. This is referred to as first pass effect and is important for drugs like propranolol, imipramine, xylocaine and others.'
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'distribution-metabolism',
+                titleAr: '4. التوزيع والاستقلاب (Phase I & II ومحفزات ومثبطات CYP)',
+                titleEn: 'Distribution & Metabolism / Biotransformation',
+                colorTheme: 'purple',
+                icon: 'fa-rotate',
+                expanded: true,
+                nodes: [
+                    {
+                        id: 'distribution-node',
+                        nameEn: 'Distribution',
+                        nameAr: 'التوزيع',
+                        badgeEn: 'Diffusion Filtration',
+                        badgeAr: 'عبور جدار الشعريات',
+                        sections: [
+                            {
+                                labelAr: 'آلية التوزيع',
+                                labelEn: 'Distribution Mechanism',
+                                ar: 'بمجرد وصول الدواء إلى البلازما، يجب أن يعبر جدار الشعريات الدموية (capillary wall) للوصول إلى موقع التأثير النهائي. تعبر معظم الأدوية جدار الشعريات عبر الترشيح الانتشاري (diffusion filtration).',
+                                en: 'Once a drug reaches the plasma, it must pass the capillary wall to reach the final site of action. Most drugs pass the capillary wall through diffusion filtration.'
+                            }
+                        ]
+                    },
+                    {
+                        id: 'metabolism-phase1-phase2',
+                        nameEn: 'Metabolism (Biotransformation): Phase I & Phase II',
+                        nameAr: 'الاستقلاب (التحول الحيوي): الطور الأول والثاني',
+                        badgeEn: 'Lipophilic → Polar / Hydrophilic',
+                        badgeAr: 'في الكبد: Phase I و Phase II',
+                        sections: [
+                            {
+                                labelAr: 'لماذا يحدث الاستقلاب في الكبد؟',
+                                labelEn: 'Why Liver Metabolism Is Needed',
+                                ar: 'لا تستطيع الكلية طرح الأدوية المحبة للدهون (lipophilic drugs) بكفاءة لأنها تعبر أغشية الخلايا بسهولة ويُعاد امتصاصها في النبيبات الملتوية البعيدة. لذلك يجب أولاً استقلاب العوامل المحبة للدهون إلى مواد أكثر قطبية (polar / hydrophilic) في الكبد عبر مجموعتين عامتين من التفاعلات تُسميان Phase I و Phase II.',
+                                en: 'The kidney cannot efficiently eliminate lipophilic drugs that readily cross cell membranes and are reabsorbed in the distal convoluted tubules. Therefore, lipid-soluble agents must first be metabolized into more polar (hydrophilic) substances in the liver by using two general sets of reactions, called Phase I and Phase II.'
+                            },
+                            {
+                                labelAr: '1. الطور الأول (Phase I)',
+                                labelEn: '1. Phase I',
+                                ar: 'يتضمن الأكسدة الميكروسومية، الأكسدة غير الميكروسومية، الاختزال، والتحلل المائي (microsomal oxidations, non-microsomal oxidations, reductions, and hydrolysis). تحوّل تفاعلات Phase I الجزيئات المحبة للدهون إلى جزيئات أكثر قطبية بإدخال أو كشف مجموعة وظيفية قطبية مثل -OH أو -NH2. قد يزيد استقلاب Phase I النشاط الدوائي للأدوية أو يقلله أو يبقيه دون تغيير (وقد يُنشَّط الدواء أو يبقى كما هو أو غالباً يُثبَّط).',
+                                en: 'This involves microsomal oxidations, non-microsomal oxidations, reductions, and hydrolysis. Phase I reactions convert lipophilic molecules into more polar molecules by introducing or unmasking a polar functional group, such as -OH or -NH2. Phase I metabolism may increase, decrease, or unchanged the pharmacologic activity of the drugs (following Phase I, the drug may be activated, unchanged, or, most often, inactivated).'
+                            },
+                            {
+                                labelAr: '2. الطور الثاني (Phase II)',
+                                labelEn: '2. Phase II',
+                                ar: 'يتكون هذا الطور من تفاعلات الاقتران (conjugation reactions). إذا كان المستقلب الناتج عن Phase I قطبياً بما يكفي، يمكن طرحه عن طريق الكلى. لكن العديد من مستقلبات Phase I تكون محبة للدهون جداً فتُحتجز في النبيبات الكلوية. يؤدي تفاعل اقتران لاحق مع ركيزة داخلية مثل glucuronic acid أو sulfuric acid أو acetic acid أو حمض أميني إلى مركبات قطبية وعادةً أكثر ذوبانية في الماء وغالباً غير فعالة علاجياً. هذه الأدوية المقترنة شديدة القطبية وقد تُطرح بالكلية أو في الصفراء، وبعض الأدوية تدخل استقلاب Phase II مباشرة.',
+                                en: 'This phase consists of conjugation reactions. If the metabolite from Phase I metabolism is sufficiently polar, it can be excreted by the kidneys. However, many Phase I metabolites are too lipophilic, so they are retained in the kidney tubules. A subsequent conjugation reaction with an endogenous substrate, such as glucuronic acid, sulfuric acid, acetic acid, or an amino acid results in polar, usually more water-soluble compounds that are most often therapeutically inactive. These conjugated drugs are highly polar and may be excreted by the kidney or in bile. Some drugs directly enter Phase II metabolism.'
+                            }
+                        ]
+                    },
+                    {
+                        id: 'enzyme-inducers',
+                        nameEn: 'Enzyme Inducers (CYP)',
+                        nameAr: 'محفزات الإنزيمات (CYP)',
+                        badgeEn: 'Phenobarbital, Rifampin, Carbamazepine, Phenytoin',
+                        badgeAr: 'تزيد CYP وتقلل التركيز',
+                        sections: [
+                            {
+                                labelAr: 'آلية المحفزات والأمثلة والتداخلات',
+                                labelEn: 'Mechanism, Examples & Interaction',
+                                ar: 'أدوية معينة (مثل phenobarbital و rifampin و carbamazepine و phenytoin) قادرة على زيادة تصنيع واحد أو أكثر من نظائر إنزيمات CYP. يؤدي هذا إلى زيادة التحول الحيوي للأدوية ويمكن أن يسبب انخفاضات ملحوظة في تراكيز البلازما للأدوية المستقلبة بواسطة نظائر CYP هذه. على سبيل المثال، يتداخل phenytoin (وهو محفز إنزيمي) مع تأثير dexamethasone.',
+                                en: 'Certain drugs (for example, phenobarbital, rifampin, and carbamazepine, phenytoin) are capable of increasing the synthesis of one or more CYP isozymes. This results in increased biotransformation of drugs and can lead to significant decreases in plasma concentrations of drugs metabolized by these CYP isozymes. For example phenytoin which is enzyme inducer interferes with the effect of dexamethazone.'
+                            }
+                        ]
+                    },
+                    {
+                        id: 'enzyme-inhibitors',
+                        nameEn: 'Enzyme Inhibitors (CYP & Grapefruit)',
+                        nameAr: 'مثبطات الإنزيمات (CYP والجريب فروت)',
+                        badgeEn: 'Warfarin, Omeprazole, Cimetidine, Grapefruit',
+                        badgeAr: 'تثبط CYP وترفع التأثير/السمية',
+                        sections: [
+                            {
+                                labelAr: 'آلية المثبطات والأمثلة والتداخلات الدوائية والغذائية',
+                                labelEn: 'Mechanism, Drug & Food Interactions',
+                                ar: 'يُعد تثبيط نشاط نظائر CYP مصدراً مهماً للتداخلات الدوائية التي تؤدي إلى أحداث ضارة خطيرة:\n• أظهر عدد من الأدوية تثبيطاً لواحد أو أكثر من مسارات التحول الحيوي المعتمدة على CYP لـ warfarin. على سبيل المثال، يُعد omeprazole مثبطاً قوياً لثلاثة من نظائر CYP المسؤولة عن استقلاب warfarin؛ وإذا أُخذ الدواءان معاً ترتفع تراكيز warfarin في البلازما مما يؤدي إلى تثبيط أكبر للتخثر وخطر النزف (hemorrhage) وتفاعلات نزفية خطيرة أخرى.\n• من أهم مثبطات CYP: erythromycin و ketoconazole و ritonavir لأن كلاً منها يثبط عدة نظائر CYP.\n• يحصر cimetidine استقلاب theophylline و clozapine و warfarin.\n• قد تثبط المواد الطبيعية استقلاب الأدوية أيضاً؛ فمثلاً لأن grapefruit وعصيره يثبطان CYP3A4، فإن أدوية مثل nifedipine و clarithromycin و simvastatin التي تُستقلب بهذا النظام تبقى بكميات أكبر في الدوران الجهازي، مما يؤدي إلى مستويات أعلى في الدم ويزيد نشاط الدواء و/أو تأثيراته السامة.',
+                                en: 'Inhibition of CYP isozyme activity is an important source of drug interactions that lead to serious adverse events. Numerous drugs have been shown to inhibit one or more of the CYP-dependent biotransformation pathways of warfarin. For example, omeprazole is a potent inhibitor of three of the CYP isozymes which responsible for warfarin metabolism. If the two drugs are taken together, plasma concentrations of warfarin increase, which leads to greater inhibition of coagulation and risk of hemorrhage and other serious bleeding reactions. The more important CYP inhibitors are erythromycin, ketoconazole, and ritonavir, because they each inhibit several CYP isozymes. Cimetidine blocks the metabolism of theophylline, clozapine, and warfarin. Natural substances may also inhibit drug metabolism. For instance, because grapefruit and its juice inhibits CYP3A4, so, drugs such as nifedipine, clarithromycin, and simvastatin, which are metabolized by this system, persist in greater amounts in the systemic circulation, leading to higher blood levels and increases the drug activity and/or toxic effects.'
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'excretion-elimination',
+                titleAr: '5. الإطراح والتخلص من الأدوية',
+                titleEn: 'Excretion & Drug Elimination',
+                colorTheme: 'amber',
+                icon: 'fa-arrow-right-from-bracket',
+                expanded: true,
+                nodes: [
+                    {
+                        id: 'excretion-routes',
+                        nameEn: '7 Routes of Drug Excretion',
+                        nameAr: 'طرق إطراح الأدوية السبعة',
+                        badgeEn: 'Kidney, Bile, Milk & More',
+                        badgeAr: '7 طرق للإطراح',
+                        sections: [
+                            {
+                                labelAr: 'الطرق المذكورة في المحاضرة',
+                                labelEn: 'Routes Mentioned in Lecture',
+                                ar: 'تشمل طرق الإطراح:\n1. Kidney (الكلية): الترشيح الكبيبي مع إعادة الامتصاص الأنبوبي والإفراز الأنبوبي (glomerular filtration with tubular reabsorption and tubular excretion).\n2. Bile (الصفراء): غير مهمة لأن الأدوية يُعاد تدويرها عبر الأمعاء (unimportant because drugs recycled through intestine).\n3. Milk (الحليب): مهم للطفل الذي يرضع طبيعياً (important for breast-fed child).\n4. Lung (الرئة).\n5. Salivary (اللعابية).\n6. Sweat glands (الغدد العرقية).\n7. Feces (البراز).',
+                                en: 'Routes of excretions include:\n1. Kidney (glomerular filtration with tubular reabsorption and tubular excretion).\n2. Bile (unimportant because drugs recycled through intestine).\n3. Milk (important for breast-fed child).\n4. Lung.\n5. Salivary.\n6. Sweat glands.\n7. Feces.'
+                            }
+                        ]
+                    },
+                    {
+                        id: 'urine-ph-phenobarbital',
+                        nameEn: 'Urine pH & Phenobarbital Poisoning',
+                        nameAr: 'درجة حموضة البول وتسمم فينوباربيتال',
+                        badgeEn: 'Sodium Bicarbonate Alkalinization',
+                        badgeAr: 'قلونة البول ببيكربونات الصوديوم',
+                        sections: [
+                            {
+                                labelAr: 'تأثير pH البول والتطبيق العملي',
+                                labelEn: 'Urine pH Effect & Practical Application',
+                                ar: 'بشكل عام، تُطرح الأدوية التي هي قواعد (bases) بشكل كبير إذا كان البول حامضياً (acidic)، بينما تُطرح الأدوية الحمضية (acidic drug) بدرجة أكبر إذا كان البول قلوياً (alkaline).\n• استُخدم تطبيق عملي لذلك في علاج تسمم phenobarbital؛ لأن phenobarbital حمض ضعيف (weak acid)، فإن قلونة البول بإعطاء sodium bicarbonate تسبب زيادة كبيرة في إطراح phenobarbital.',
+                                en: 'Generally, drugs that are bases are excreted largely if the urine is acidic, whereas acidic drug are excreted to a greater extent if the urine is alkaline. Practical application of this has been used in treatment of phenobarbital poisoning. Since, phenobarbital is a weak acid and alkalinization of the urine by administration of sodium bicarbonate causes a significant increase in the excretion of phenobarbital.'
+                            }
+                        ]
+                    },
+                    {
+                        id: 'penicillins-probenecid-procaine',
+                        nameEn: 'Penicillins, Probenecid & Procaine Penicillin',
+                        nameAr: 'البنسلينات، بروبينيسيد، وبروكايين بنسلين',
+                        badgeEn: 'Tubular Secretion & Half-Life',
+                        badgeAr: 'الإفراز الأنبوبي وإطالة نصف العمر',
+                        sections: [
+                            {
+                                labelAr: 'إطراح البنسلينات وتعديل عمر النصف',
+                                labelEn: 'Penicillin Excretion & Half-Life Modification',
+                                ar: 'تُطرح Penicillins بالترشيح الكبيبي والإفراز الأنبوبي ولها عمر نصف قصير جداً (very short half life). لذلك بُذلت جهود لتثبيط عملية الإفراز الأنبوبي للبنسلينات بواسطة دواء مثل probenecid.\n• من البسيط إطالة عمر النصف للأدوية بإبطاء امتصاصها، ومثال ذلك الحقن العضلي لـ procaine penicillin.',
+                                en: 'Penicillins are excreted by glomerular filtration and tubular excretion and have a very short half life. So, efforts have been made to inhibit the process of tubular excretion of penicillins by drug such as probenecid. It is simple to prolong the half-life of the drugs by slowing their absorption, example for this is procaine penicillin intramuscular injection.'
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'drugs-substances-index',
+                titleAr: '6. فهرس الأدوية والمواد المذكورة في المحاضرة',
+                titleEn: 'Drugs & Substances Index',
+                colorTheme: 'rose',
+                icon: 'fa-capsules',
+                expanded: true,
+                nodes: [
+                    {
+                        id: 'idx-ach-atropine-thyroxine',
+                        nameEn: 'Acetylcholine, Atropine & Thyroxine',
+                        nameAr: 'أسيتيل كولين، أتروبين، وثيروكسين',
+                        badgeEn: 'Agonist / Antagonist / Type III',
+                        badgeAr: '3 مواد من المحاضرة',
+                        sections: [
+                            {
+                                labelAr: 'دور كل مادة في المحاضرة',
+                                labelEn: 'Role of Each in Lecture',
+                                ar: '• Acetylcholine: مثال على agonist (يمتلك ألفة ونجاعة).\n• Atropine: مثال على antagonist (يمتلك ألفة ويفتقر إلى النجاعة).\n• Thyroxine: مثال على هرمون/دواء يتفاعل مع مستقبلات Type III في نواة الخلية.',
+                                en: '• Acetylcholine: example of an agonist (has affinity and efficacy).\n• Atropine: example of an antagonist (has affinity but lacks efficacy).\n• Thyroxine: example of a hormone/drug that interacts with Type III nuclear receptors.'
+                            }
+                        ]
+                    },
+                    {
+                        id: 'idx-absorption-firstpass-drugs',
+                        nameEn: 'Salicylic Acid, Barbiturates, Protamine Insulin, Propranolol, Imipramine & Xylocaine',
+                        nameAr: 'حمض الساليسيليك، باربيتورات، بروتامين إنسولين، بروبرانولول، إيميبرامين، وزيلوكايين',
+                        badgeEn: 'Absorption & First-Pass',
+                        badgeAr: '6 مواد للامتصاص والمرور الأول',
+                        sections: [
+                            {
+                                labelAr: 'دور كل مادة في المحاضرة',
+                                labelEn: 'Role of Each in Lecture',
+                                ar: '• Salicylic acid & Barbiturates: أحماض ضعيفة غير متأينة بدرجة كبيرة في محتويات المعدة الحمضية فتُمتص جيداً من المعدة.\n• Protamine insulin: مثال على مستحضر يُمتص أبطأ من المحاليل المائية ضمن سياق تدفق الدم وسرعة الامتصاص.\n• Propranolol, Imipramine & Xylocaine: أمثلة على أدوية يهمها تأثير المرور الأول (first pass effect) عند إعطائها فموياً.',
+                                en: '• Salicylic acid & Barbiturates: weak acids largely non-ionized in acidic gastric contents and well absorbed from stomach.\n• Protamine insulin: example of a preparation absorbed more slowly than aqueous solutions in the blood flow/absorption context.\n• Propranolol, Imipramine & Xylocaine: examples of drugs where first pass effect is important when given orally.'
+                            }
+                        ]
+                    },
+                    {
+                        id: 'idx-enzyme-inducers-group',
+                        nameEn: 'Phenobarbital, Rifampin, Carbamazepine, Phenytoin & Dexamethasone',
+                        nameAr: 'فينوباربيتال، ريفامبين، كاربامازيبين، فينيتوين، وديكساميثازون',
+                        badgeEn: 'CYP Inducers & Substrate',
+                        badgeAr: 'محفزات CYP وتداخلها',
+                        sections: [
+                            {
+                                labelAr: 'دور كل مادة في المحاضرة',
+                                labelEn: 'Role of Each in Lecture',
+                                ar: '• Phenobarbital, Rifampin, Carbamazepine & Phenytoin: محفزات إنزيمية تزيد تصنيع واحد أو أكثر من نظائر CYP وتقلل تراكيز البلازما للأدوية المستقلبة بها.\n• Phenytoin & Dexamethasone: مثال يوضح أن phenytoin (محفز إنزيمي) يتداخل مع تأثير dexamethasone.\n• كما يُذكر Phenobarbital كحمض ضعيف يُسرّع طرحه في البول بقلونة البول باستخدام sodium bicarbonate في حالات التسمم به.',
+                                en: '• Phenobarbital, Rifampin, Carbamazepine & Phenytoin: enzyme inducers increasing synthesis of CYP isozymes and lowering plasma concentrations of drugs metabolized by them.\n• Phenytoin & Dexamethasone: example showing phenytoin (enzyme inducer) interferes with the effect of dexamethasone.\n• Phenobarbital is also noted as a weak acid whose urinary excretion increases with urine alkalinization using sodium bicarbonate in phenobarbital poisoning.'
+                            }
+                        ]
+                    },
+                    {
+                        id: 'idx-enzyme-inhibitors-group',
+                        nameEn: 'Omeprazole, Warfarin, Erythromycin, Ketoconazole, Ritonavir & Cimetidine',
+                        nameAr: 'أوميبرازول، وارفارين، إريثروميسين، كيتوكونازول، ريتونافير، وسيميتيدين',
+                        badgeEn: 'CYP Inhibitors & Warfarin',
+                        badgeAr: 'مثبطات CYP ووارفارين',
+                        sections: [
+                            {
+                                labelAr: 'دور كل مادة في المحاضرة',
+                                labelEn: 'Role of Each in Lecture',
+                                ar: '• Omeprazole: مثبط قوي لثلاثة من نظائر CYP المسؤولة عن استقلاب warfarin؛ تناوله مع warfarin يرفع تركيز warfarin في البلازما ويزيد خطر النزف (hemorrhage).\n• Erythromycin, Ketoconazole & Ritonavir: من أهم مثبطات CYP لأن كلاً منها يثبط عدة نظائر CYP.\n• Cimetidine: يحصر استقلاب theophylline و clozapine و warfarin.',
+                                en: '• Omeprazole: potent inhibitor of three CYP isozymes responsible for warfarin metabolism; co-administration increases warfarin plasma levels and risk of hemorrhage/bleeding.\n• Erythromycin, Ketoconazole & Ritonavir: more important CYP inhibitors because each inhibits several CYP isozymes.\n• Cimetidine: blocks metabolism of theophylline, clozapine, and warfarin.'
+                            }
+                        ]
+                    },
+                    {
+                        id: 'idx-cyp3a4-and-excretion-drugs',
+                        nameEn: 'Grapefruit/Juice, Nifedipine, Clarithromycin, Simvastatin, Theophylline, Clozapine, Sodium Bicarbonate, Penicillins, Probenecid & Procaine Penicillin',
+                        nameAr: 'جريب فروت، نيفيديبين، كلاريثروميسين، سيمفاستاتين، ثيوفيلين، كلوزابين، بيكربونات الصوديوم، بنسلينات، بروبينيسيد، وبروكايين بنسلين',
+                        badgeEn: 'CYP3A4 & Excretion Drugs',
+                        badgeAr: 'CYP3A4 وأدوية الإطراح',
+                        sections: [
+                            {
+                                labelAr: 'دور كل مادة في المحاضرة',
+                                labelEn: 'Role of Each in Lecture',
+                                ar: '• Grapefruit / عصيره: يثبط CYP3A4 فتبقى أدوية مثل nifedipine و clarithromycin و simvastatin بكميات أكبر في الدوران الجهازي ويزداد نشاطها و/أو سميتها.\n• Theophylline & Clozapine: يُحصر استقلابها بواسطة cimetidine.\n• Sodium bicarbonate: يُستخدم لقلونة البول وزيادة طرح phenobarbital في تسمم phenobarbital.\n• Penicillins: تُطرح بالترشيح الكبيبي والإفراز الأنبوبي ولها عمر نصف قصير جداً.\n• Probenecid: يُستخدم لتثبيط الإفراز الأنبوبي للبنسلينات.\n• Procaine penicillin: مثال على حقن عضلي يبطئ الامتصاص لإطالة عمر النصف.',
+                                en: '• Grapefruit / juice: inhibits CYP3A4, so drugs like nifedipine, clarithromycin, and simvastatin persist in greater amounts in systemic circulation, increasing drug activity and/or toxic effects.\n• Theophylline & Clozapine: metabolism blocked by cimetidine.\n• Sodium bicarbonate: used to alkalinize urine and increase phenobarbital excretion in phenobarbital poisoning.\n• Penicillins: excreted by glomerular filtration and tubular excretion with very short half-life.\n• Probenecid: used to inhibit tubular excretion of penicillins.\n• Procaine penicillin: example of IM injection slowing absorption to prolong half-life.'
+                            }
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        // Application State
+        let selectedNodeId = null;
+        let langMode = 'both'; // 'both', 'ar', 'en'
+        let searchQuery = '';
+
+        // Color Styling Map
+        const themeStyles = {
+            indigo: {
+                headerBg: 'bg-indigo-50 dark:bg-indigo-950/50 border-indigo-200 dark:border-indigo-800/70',
+                iconBg: 'bg-indigo-600 text-white',
+                titleText: 'text-indigo-900 dark:text-indigo-200',
+                subText: 'text-indigo-700 dark:text-indigo-400',
+                lineColor: 'text-indigo-500',
+                cardHover: 'hover:border-indigo-400 dark:hover:border-indigo-500',
+                cardActive: 'ring-2 ring-indigo-500 border-indigo-500 bg-indigo-50/70 dark:bg-indigo-950/60',
+                badge: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-300'
+            },
+            cyan: {
+                headerBg: 'bg-cyan-50 dark:bg-cyan-950/50 border-cyan-200 dark:border-cyan-800/70',
+                iconBg: 'bg-cyan-600 text-white',
+                titleText: 'text-cyan-900 dark:text-cyan-200',
+                subText: 'text-cyan-700 dark:text-cyan-400',
+                lineColor: 'text-cyan-500',
+                cardHover: 'hover:border-cyan-400 dark:hover:border-cyan-500',
+                cardActive: 'ring-2 ring-cyan-500 border-cyan-500 bg-cyan-50/70 dark:bg-cyan-950/60',
+                badge: 'bg-cyan-100 text-cyan-800 dark:bg-cyan-900/60 dark:text-cyan-300'
+            },
+            emerald: {
+                headerBg: 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-200 dark:border-emerald-800/70',
+                iconBg: 'bg-emerald-600 text-white',
+                titleText: 'text-emerald-900 dark:text-emerald-200',
+                subText: 'text-emerald-700 dark:text-emerald-400',
+                lineColor: 'text-emerald-500',
+                cardHover: 'hover:border-emerald-400 dark:hover:border-emerald-500',
+                cardActive: 'ring-2 ring-emerald-500 border-emerald-500 bg-emerald-50/70 dark:bg-emerald-950/60',
+                badge: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300'
+            },
+            purple: {
+                headerBg: 'bg-purple-50 dark:bg-purple-950/50 border-purple-200 dark:border-purple-800/70',
+                iconBg: 'bg-purple-600 text-white',
+                titleText: 'text-purple-900 dark:text-purple-200',
+                subText: 'text-purple-700 dark:text-purple-400',
+                lineColor: 'text-purple-500',
+                cardHover: 'hover:border-purple-400 dark:hover:border-purple-500',
+                cardActive: 'ring-2 ring-purple-500 border-purple-500 bg-purple-50/70 dark:bg-purple-950/60',
+                badge: 'bg-purple-100 text-purple-800 dark:bg-purple-900/60 dark:text-purple-300'
+            },
+            amber: {
+                headerBg: 'bg-amber-50 dark:bg-amber-950/50 border-amber-200 dark:border-amber-800/70',
+                iconBg: 'bg-amber-600 text-white',
+                titleText: 'text-amber-900 dark:text-amber-200',
+                subText: 'text-amber-700 dark:text-amber-400',
+                lineColor: 'text-amber-500',
+                cardHover: 'hover:border-amber-400 dark:hover:border-amber-500',
+                cardActive: 'ring-2 ring-amber-500 border-amber-500 bg-amber-50/70 dark:bg-amber-950/60',
+                badge: 'bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300'
+            },
+            rose: {
+                headerBg: 'bg-rose-50 dark:bg-rose-950/50 border-rose-200 dark:border-rose-800/70',
+                iconBg: 'bg-rose-600 text-white',
+                titleText: 'text-rose-900 dark:text-rose-200',
+                subText: 'text-rose-700 dark:text-rose-400',
+                lineColor: 'text-rose-500',
+                cardHover: 'hover:border-rose-400 dark:hover:border-rose-500',
+                cardActive: 'ring-2 ring-rose-500 border-rose-500 bg-rose-50/70 dark:bg-rose-950/60',
+                badge: 'bg-rose-100 text-rose-800 dark:bg-rose-900/60 dark:text-rose-300'
+            }
+        };
+
+        // Normalize search text for flexible matching
+        function normalizeSearchText(text) {
+            return text.toLowerCase()
+                .replace(/[-–—]/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        // Check if node matches search query
+        function nodeMatchesSearch(node, query) {
+            if (!query) return true;
+            const q = normalizeSearchText(query);
+            if (normalizeSearchText(node.nameEn).includes(q) || node.nameAr.includes(query.trim())) return true;
+            if (normalizeSearchText(node.badgeEn).includes(q) || node.badgeAr.includes(query.trim())) return true;
+            return node.sections.some(sec => 
+                normalizeSearchText(sec.ar).includes(q) || 
+                normalizeSearchText(sec.en).includes(q) ||
+                normalizeSearchText(sec.labelAr).includes(q) ||
+                normalizeSearchText(sec.labelEn).includes(q)
+            );
+        }
+
+        // Render Mind Map Branches & Nodes
+        function renderMindMap() {
+            const grid = document.getElementById('branchesGrid');
+            grid.innerHTML = '';
+            let totalMatches = 0;
+
+            lectureBranches.forEach(branch => {
+                const styles = themeStyles[branch.colorTheme];
+                const matchingNodes = branch.nodes.filter(n => nodeMatchesSearch(n, searchQuery));
+                
+                if (searchQuery) {
+                    totalMatches += matchingNodes.length;
+                }
+
+                const isExpanded = searchQuery ? matchingNodes.length > 0 : branch.expanded;
+
+                const branchEl = document.createElement('div');
+                branchEl.className = `bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col transition-all ${searchQuery && matchingNodes.length === 0 ? 'opacity-40' : 'opacity-100'}`;
+
+                const headerHtml = `
+                    <button onclick="toggleBranch('${branch.id}')" class="w-full text-right p-4 border-b ${styles.headerBg} flex items-center justify-between gap-3 transition hover:brightness-95">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl ${styles.iconBg} flex items-center justify-center shadow-sm shrink-0">
+                                <i class="fa-solid ${branch.icon}"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-sm sm:text-base ${styles.titleText}">${branch.titleAr}</h3>
+                                <p class="text-xs font-en font-medium ${styles.subText}">${branch.titleEn}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <span class="px-2 py-0.5 text-xs font-bold rounded-full bg-white/80 dark:bg-slate-900/80 text-slate-700 dark:text-slate-300">
+                                ${branch.nodes.length}
+                            </span>
+                            <div class="w-7 h-7 rounded-lg bg-white/70 dark:bg-slate-800/70 flex items-center justify-center text-slate-600 dark:text-slate-300">
+                                <i class="fa-solid ${isExpanded ? 'fa-chevron-up' : 'fa-chevron-down'} text-xs"></i>
+                            </div>
+                        </div>
+                    </button>
+                `;
+
+                let nodesHtml = '';
+                if (isExpanded) {
+                    nodesHtml = `<div class="p-4 pr-10 branch-line-vertical ${styles.lineColor} grid grid-cols-1 sm:grid-cols-2 gap-3">`;
+                    branch.nodes.forEach(node => {
+                        const isMatch = searchQuery && nodeMatchesSearch(node, searchQuery);
+                        const isDimmed = searchQuery && !isMatch;
+                        const isSelected = selectedNodeId === node.id;
+
+                        nodesHtml += `
+                            <div 
+                                onclick="selectNode('${branch.id}', '${node.id}')"
+                                class="node-connector node-card cursor-pointer p-3.5 rounded-xl border bg-slate-50/70 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700/80 text-slate-800 dark:text-slate-100 ${styles.cardHover} ${isSelected ? styles.cardActive : ''} ${isMatch ? 'highlight-match' : ''} ${isDimmed ? 'opacity-35' : ''}"
+                            >
+                                <div class="flex items-start justify-between gap-2">
+                                    <div>
+                                        <div class="font-en font-bold text-sm text-slate-900 dark:text-white flex items-center gap-1.5">
+                                            <span>${node.nameEn}</span>
+                                            ${isSelected ? '<i class="fa-solid fa-circle-check text-indigo-500 text-xs"></i>' : ''}
+                                        </div>
+                                        <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-0.5">
+                                            ${node.nameAr}
+                                        </div>
+                                    </div>
+                                    <span class="px-2 py-0.5 text-[10px] font-semibold rounded-lg ${styles.badge} shrink-0">
+                                        ${node.badgeAr}
+                                    </span>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    nodesHtml += `</div>`;
+                }
+
+                branchEl.innerHTML = headerHtml + nodesHtml;
+                grid.appendChild(branchEl);
+            });
+
+            const statusBanner = document.getElementById('searchStatus');
+            const statusText = document.getElementById('searchStatusText');
+            if (searchQuery) {
+                statusBanner.classList.remove('hidden');
+                statusText.textContent = `نتائج البحث عن "${searchQuery}": تم العثور على ${totalMatches} عقدة مطابقة.`;
+            } else {
+                statusBanner.classList.add('hidden');
+            }
+        }
+
+        function toggleBranch(branchId) {
+            const branch = lectureBranches.find(b => b.id === branchId);
+            if (branch) {
+                branch.expanded = !branch.expanded;
+                renderMindMap();
+            }
+        }
+
+        function expandAll() {
+            lectureBranches.forEach(b => b.expanded = true);
+            renderMindMap();
+        }
+
+        function collapseAll() {
+            lectureBranches.forEach(b => b.expanded = false);
+            renderMindMap();
+        }
+
+        function selectNode(branchId, nodeId) {
+            selectedNodeId = nodeId;
+            renderMindMap();
+
+            const branch = lectureBranches.find(b => b.id === branchId);
+            const node = branch.nodes.find(n => n.id === nodeId);
+            if (!node) return;
+
+            const styles = themeStyles[branch.colorTheme];
+
+            const panelBadge = document.getElementById('panelCategoryBadge');
+            panelBadge.className = `px-2.5 py-1 text-xs font-bold rounded-lg ${styles.badge}`;
+            panelBadge.textContent = branch.titleAr;
+
+            document.getElementById('panelDrugTitleEn').textContent = node.nameEn;
+            document.getElementById('panelDrugTitleAr').textContent = `${node.nameAr} — ${node.badgeEn}`;
+
+            const modalBadge = document.getElementById('modalCategoryBadge');
+            modalBadge.className = `inline-block px-2 py-0.5 text-[11px] font-bold rounded-md ${styles.badge} mb-1`;
+            modalBadge.textContent = branch.titleAr;
+
+            document.getElementById('modalDrugTitleEn').textContent = node.nameEn;
+            document.getElementById('modalDrugTitleAr').textContent = `${node.nameAr} — ${node.badgeEn}`;
+
+            const contentHtml = buildNodeSectionsHtml(node);
+            document.getElementById('panelBody').innerHTML = contentHtml;
+            document.getElementById('modalBody').innerHTML = contentHtml;
+
+            if (window.innerWidth < 1024) {
+                document.getElementById('mobileModal').classList.remove('hidden');
+            }
+        }
+
+        function buildNodeSectionsHtml(node) {
+            return node.sections.map(sec => {
+                const arBlock = `
+                    <div class="font-ar text-slate-800 dark:text-slate-100 whitespace-pre-line bg-slate-50 dark:bg-slate-800/70 p-3 rounded-xl border border-slate-200/70 dark:border-slate-700/70">
+                        ${sec.ar}
+                    </div>
+                `;
+                const enBlock = `
+                    <div class="font-en text-slate-700 dark:text-slate-200 whitespace-pre-line bg-indigo-50/40 dark:bg-indigo-950/20 p-3 rounded-xl border border-indigo-200/60 dark:border-indigo-800/40 text-left">
+                        ${sec.en}
+                    </div>
+                `;
+
+                let bodyContent = '';
+                if (langMode === 'both') {
+                    bodyContent = `<div class="space-y-2">${arBlock}${enBlock}</div>`;
+                } else if (langMode === 'ar') {
+                    bodyContent = arBlock;
+                } else {
+                    bodyContent = enBlock;
+                }
+
+                return `
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between text-xs font-bold text-indigo-700 dark:text-indigo-400 px-1">
+                            <span>${sec.labelAr}</span>
+                            <span class="font-en">${sec.labelEn}</span>
+                        </div>
+                        ${bodyContent}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function setLangMode(mode) {
+            langMode = mode;
+            
+            ['both', 'ar', 'en'].forEach(m => {
+                const tBtn = document.getElementById(`top-lang-${m}`);
+                const dBtn = document.getElementById(`btn-lang-${m}`);
+                const mBtn = document.getElementById(`m-btn-lang-${m}`);
+                const activeClasses = ['bg-indigo-600', 'text-white', 'font-bold'];
+                const inactiveClasses = ['text-slate-600', 'dark:text-slate-300', 'hover:bg-slate-100', 'dark:hover:bg-slate-800'];
+
+                [tBtn, dBtn, mBtn].forEach(btn => {
+                    if (!btn) return;
+                    if (m === mode) {
+                        btn.classList.add(...activeClasses);
+                        btn.classList.remove(...inactiveClasses);
+                    } else {
+                        btn.classList.remove(...activeClasses);
+                        btn.classList.add(...inactiveClasses);
+                    }
+                });
+            });
+
+            if (selectedNodeId) {
+                for (const b of lectureBranches) {
+                    const n = b.nodes.find(item => item.id === selectedNodeId);
+                    if (n) {
+                        const html = buildNodeSectionsHtml(n);
+                        document.getElementById('panelBody').innerHTML = html;
+                        document.getElementById('modalBody').innerHTML = html;
+                        break;
+                    }
+                }
+            }
+        }
+
+        function handleSearch(val) {
+            searchQuery = val;
+            const clearBtn = document.getElementById('clearSearchBtn');
+            if (val.trim().length > 0) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+            renderMindMap();
+        }
+
+        function clearSearch() {
+            searchQuery = '';
+            document.getElementById('searchInput').value = '';
+            document.getElementById('clearSearchBtn').classList.add('hidden');
+            renderMindMap();
+        }
+
+        function closeMobileModal() {
+            document.getElementById('mobileModal').classList.add('hidden');
+        }
+
+        function toggleDarkMode() {
+            const htmlEl = document.documentElement;
+            htmlEl.classList.toggle('dark');
+            const isDark = htmlEl.classList.contains('dark');
+            
+            const iconClass = isDark ? 'fa-sun text-amber-400' : 'fa-moon';
+            document.getElementById('theme-icon-desktop').className = `fa-solid ${iconClass}`;
+            document.getElementById('theme-icon-mobile').className = `fa-solid ${iconClass}`;
+        }
+
+        window.onload = function() {
+            renderMindMap();
+            if (window.innerWidth >= 1024) {
+                selectNode('core-definitions', 'def-pharmacology');
+            }
+        };
+    </script>
+</body>
+</html>
